@@ -190,6 +190,13 @@ textarea {
     color: var(--color-white);
 }
 
+.btn svg {
+    flex-shrink: 0;
+    width: 1.2em;
+    height: 1.2em;
+    fill: currentColor;
+}
+
 /* ===== Titles ===== */
 .page-title {
     font-size: 3rem;

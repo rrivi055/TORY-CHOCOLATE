@@ -1,0 +1,104 @@
+/* ===== Pralines page ===== */
+.pralines-page {
+    width: 80%;
+    margin: 0 auto;
+    padding: var(--space-xl) 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xl);
+}
+
+.pralines-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-s);
+}
+
+.brush-line {
+    width: 430px;
+    max-width: 90%;
+}
+
+/* ===== Pralines list (zigzag) ===== */
+.praline-list {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    column-gap: var(--space-xl);
+    row-gap: var(--space-l);
+}
+
+.praline {
+    flex: 0 1 calc((100% - 2 * var(--space-xl)) / 3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-m);
+    text-align: center;
+}
+
+.praline:nth-child(3n + 2) {
+    margin-top: 9rem;
+}
+
+.praline:last-child:nth-child(3n + 2) {
+    margin-top: 0;
+    margin-right: calc((100% - 2 * var(--space-xl)) / 3 + var(--space-xl));
+}
+
+.praline img {
+    width: 60%;
+    transition: transform var(--transition);
+}
+
+.praline:hover img {
+    transform: translateY(-8px) scale(1.05);
+}
+
+.praline-name {
+    font-size: 2.2rem;
+    font-weight: 300;
+    line-height: 1.3;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 800px) {
+    .praline {
+        flex-basis: calc((100% - var(--space-xl)) / 2);
+    }
+
+    .praline:nth-child(3n + 2),
+    .praline:last-child:nth-child(3n + 2) {
+        margin-top: 0;
+        margin-right: 0;
+    }
+
+    .praline:nth-child(even) {
+        margin-top: 6rem;
+    }
+
+    .praline-name {
+        font-size: 1.7rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .pralines-page {
+        width: 92%;
+    }
+
+    .praline {
+        flex-basis: 100%;
+    }
+
+    .praline:nth-child(even) {
+        margin-top: 0;
+    }
+
+    .praline img {
+        width: 50%;
+    }
+}
