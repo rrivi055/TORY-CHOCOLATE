@@ -259,6 +259,7 @@ textarea {
 }
 
 .product-card {
+    position: relative;
     flex: 0 1 calc((100% - 2 * var(--space-l)) / 3);
     display: flex;
     flex-direction: column;
@@ -317,6 +318,12 @@ textarea {
 .product-btn:hover {
     background-color: var(--color-gold);
     color: var(--color-white);
+}
+
+.product-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
 }
 
 /* ===== Floating contact buttons ===== */
