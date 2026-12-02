@@ -42,9 +42,144 @@
         </div>
     </header>
 
-    <main>
-        <h1 class="page-title">הזמנה</h1>
-        <!-- תוכן העמוד יגיע כאן -->
+        <main>
+        <section class="order">
+            <h1 class="page-title">הזמנה</h1>
+
+            <form class="order-form" action="order-success.html" method="get">
+
+                <fieldset class="order-products">
+                    <legend class="order-legend">המוצרים שלכם</legend>
+
+                    <div class="order-row order-head" aria-hidden="true">
+                        <span class="order-name">מוצר</span>
+                        <span class="order-price">מחיר</span>
+                        <span class="order-qty">כמות</span>
+                    </div>
+
+                    <div class="order-row" id="product-pralines-4">
+                        <img class="order-thumb" src="../assets/images/products/pralines-4.jpg" alt="">
+                        <span class="order-name">מארז 4 יח'</span>
+                        <span class="order-price">₪37.00</span>
+                        <input class="order-qty" type="number" name="pralines-4" min="0" max="20" value="0" aria-label="כמות - מארז 4 יח'">
+                    </div>
+
+                    <div class="order-row" id="product-pralines-28">
+                        <img class="order-thumb" src="../assets/images/products/pralines-28.jpg" alt="">
+                        <span class="order-name">28 יח' פרלינים</span>
+                        <span class="order-price">₪249.00</span>
+                        <input class="order-qty" type="number" name="pralines-28" min="0" max="20" value="0" aria-label="כמות - 28 יח' פרלינים">
+                    </div>
+
+                    <div class="order-row" id="product-pralines-16">
+                        <img class="order-thumb" src="../assets/images/products/pralines-16.jpg" alt="">
+                        <span class="order-name">16 יח' פרלינים</span>
+                        <span class="order-price">₪145.00</span>
+                        <input class="order-qty" type="number" name="pralines-16" min="0" max="20" value="0" aria-label="כמות - 16 יח' פרלינים">
+                    </div>
+
+                    <div class="order-row" id="product-big-heart">
+                        <img class="order-thumb" src="../assets/images/products/big-heart.jpg" alt="">
+                        <span class="order-name">לב שוקולד גדול</span>
+                        <span class="order-price">₪58.00</span>
+                        <input class="order-qty" type="number" name="big-heart" min="0" max="20" value="0" aria-label="כמות - לב שוקולד גדול">
+                    </div>
+
+                    <div class="order-row" id="product-love-tory">
+                        <img class="order-thumb" src="../assets/images/products/love-tory.jpg" alt="">
+                        <span class="order-name">LOVE TORY</span>
+                        <span class="order-price">₪255.00</span>
+                        <input class="order-qty" type="number" name="love-tory" min="0" max="20" value="0" aria-label="כמות - LOVE TORY">
+                    </div>
+
+                    <div class="order-row" id="product-almond-bar">
+                        <img class="order-thumb" src="../assets/images/products/almond-bar.jpg" alt="">
+                        <span class="order-name">טבלת פרלינה שקדים בעבודת יד</span>
+                        <span class="order-price">₪37.00</span>
+                        <input class="order-qty" type="number" name="almond-bar" min="0" max="20" value="0" aria-label="כמות - טבלת פרלינה שקדים בעבודת יד">
+                    </div>
+                </fieldset>
+
+                <div class="order-columns">
+                    <fieldset class="customer-details">
+                        <legend class="order-legend">פרטי המזמין</legend>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="full-name">שם מלא *</label>
+                                <input type="text" id="full-name" name="full-name" required minlength="2" autocomplete="name">
+                            </div>
+                            <div class="field">
+                                <label for="phone">טלפון *</label>
+                                <input type="tel" id="phone" name="phone" required pattern="0[0-9]{1,2}-?[0-9]{7}" title="מספר טלפון ישראלי, למשל 050-1234567" placeholder="050-1234567" autocomplete="tel">
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="email">אימייל *</label>
+                            <input type="email" id="email" name="email" required placeholder="name@example.com" autocomplete="email">
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="city">עיר</label>
+                                <input type="text" id="city" name="city" list="cities" autocomplete="address-level2">
+                                <datalist id="cities">
+                                    <option value="הרצליה"></option>
+                                    <option value="תל אביב"></option>
+                                    <option value="רמת השרון"></option>
+                                    <option value="רעננה"></option>
+                                    <option value="כפר סבא"></option>
+                                    <option value="נתניה"></option>
+                                </datalist>
+                            </div>
+                            <div class="field">
+                                <label for="street">רחוב ומספר בית</label>
+                                <input type="text" id="street" name="street" autocomplete="street-address">
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="greeting">ברכה לכרטיס (עד 200 תווים)</label>
+                            <textarea id="greeting" name="greeting" rows="4" maxlength="200"></textarea>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="order-summary">
+                        <legend class="order-legend">סיום הזמנה</legend>
+
+                        <div class="field">
+                            <span class="field-title">אופן קבלה *</span>
+                            <div class="radio-group">
+                                <label><input type="radio" name="delivery" value="delivery" required> משלוח</label>
+                                <label><input type="radio" name="delivery" value="pickup"> איסוף עצמי מהחנות</label>
+                            </div>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="date">תאריך *</label>
+                                <input type="date" id="date" name="date" required min="2026-12-03">
+                            </div>
+                            <div class="field">
+                                <label for="time">שעה</label>
+                                <input type="time" id="time" name="time" min="09:00" max="20:00" step="1800">
+                            </div>
+                        </div>
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="terms" required>
+                            קראתי ואני מסכים/ה לתקנון האתר *
+                        </label>
+
+                        <div class="form-buttons">
+                            <button type="submit" class="btn">שליחת הזמנה</button>
+                            <button type="reset" class="btn btn-outline">ניקוי הטופס</button>
+                        </div>
+                    </fieldset>
+                </div>
+            </form>
+        </section>
     </main>
 
     <footer class="site-footer">
