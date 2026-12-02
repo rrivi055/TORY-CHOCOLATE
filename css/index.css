@@ -88,17 +88,136 @@
     color: var(--color-gold);
 }
 
+/* ===== Pralines banner (fixed background) ===== */
+.pralines-banner {
+    height: 65vh;
+    background-image: url("../assets/images/products/pralines-28-hover.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* ===== Products ===== */
+.section-title {
+    font-size: 3rem;
+    font-weight: 300;
+    text-align: center;
+}
+
+.products {
+    width: 85%;
+    margin: 0 auto;
+    padding: var(--space-xl) 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-l);
+}
+
+.product-list {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-l);
+}
+
+.product-card {
+    flex: 0 1 calc((100% - 2 * var(--space-l)) / 3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+}
+
+.product-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.product-image .img-hover {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    opacity: 0;
+    transition: opacity var(--transition);
+}
+
+.product-card:hover .img-hover {
+    opacity: 1;
+}
+
+.product-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-m);
+}
+
+.product-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.product-price {
+    font-size: 1.2rem;
+}
+
+.product-btn {
+    align-self: flex-start;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.95rem;
+    color: var(--color-gold);
+    border: 2px solid var(--color-gold);
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.product-btn:hover {
+    background-color: var(--color-gold);
+    color: var(--color-white);
+}
+
+.home-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-l);
+}
+
 /* ===== Responsive ===== */
+@media (max-width: 900px) {
+    .product-card {
+        flex-basis: calc((100% - var(--space-l)) / 2);
+    }
+}
+
 @media (max-width: 800px) {
     .hero-image {
         height: 45vh;
     }
 
-    .intro-title {
+    .intro-title,
+    .section-title {
         font-size: 2.2rem;
     }
 
     .category-card {
+        flex-basis: 100%;
+    }
+
+    .pralines-banner {
+        height: 35vh;
+        background-attachment: scroll;
+    }
+}
+
+@media (max-width: 600px) {
+    .product-card {
         flex-basis: 100%;
     }
 }
