@@ -276,6 +276,21 @@
             </a>
         </section>
 
+        <section class="contact" id="contact">
+            <h2 class="contact-title">מעוניינים ליצור איתנו קשר? מלאו פרטים ונחזור בהקדם!</h2>
+            <form class="contact-form" action="index.html#contact" method="get">
+                <label for="contact-name" class="visually-hidden">שם</label>
+                <input type="text" id="contact-name" name="name" placeholder="שם" required minlength="2" autocomplete="name">
+
+                <label for="contact-phone" class="visually-hidden">טלפון</label>
+                <input type="tel" id="contact-phone" name="phone" placeholder="טלפון" required pattern="0[0-9]{1,2}-?[0-9]{7}" title="מספר טלפון ישראלי, למשל 050-1234567" autocomplete="tel">
+
+                <label for="contact-email" class="visually-hidden">אימייל</label>
+                <input type="email" id="contact-email" name="email" placeholder="אימייל" required autocomplete="email">
+
+                <button type="submit" class="contact-btn">שליחה</button>
+            </form>
+        </section>
     </main>
 
     <footer class="site-footer">

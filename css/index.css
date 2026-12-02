@@ -456,6 +456,89 @@
     line-height: 1.8;
 }
 
+/* ===== Contact ===== */
+.contact {
+    padding: var(--space-xl) 7.5%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-l);
+    text-align: center;
+    background-image: radial-gradient(circle at center, var(--color-pink-light) 0%, var(--color-pink) 100%);
+}
+
+.contact-title {
+    font-size: 2.3rem;
+    font-weight: 300;
+}
+
+.contact-form {
+    width: 65%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+}
+
+.contact-form input,
+.contact-btn {
+    flex: 1 1 200px;
+    height: 58px;
+    border-radius: 3px;
+}
+
+.contact-form input {
+    padding: 0 var(--space-m);
+    border: 1px solid #999999;
+    background-color: var(--color-white);
+    font-size: 1.1rem;
+}
+
+.contact-form input:focus {
+    outline: 2px solid var(--color-gold);
+    border-color: var(--color-gold);
+}
+
+.contact-form input:invalid:not(:placeholder-shown) {
+    border-color: #c0392b;
+}
+
+.contact-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-m);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-white);
+    background-color: var(--color-gold);
+    border: 2px solid var(--color-gold);
+    cursor: pointer;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.contact-btn::after {
+    content: "";
+    width: 0.45em;
+    height: 0.45em;
+    border-left: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+}
+
+.contact-btn:hover {
+    background-color: transparent;
+    color: var(--color-gold);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 900px) {
     .product-card {
@@ -531,6 +614,14 @@
     }
 
     .faq-list {
+        width: 100%;
+    }
+
+    .contact-title {
+        font-size: 1.6rem;
+    }
+
+    .contact-form {
         width: 100%;
     }
 }
