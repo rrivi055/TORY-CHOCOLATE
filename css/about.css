@@ -1,0 +1,93 @@
+/* ===== About page ===== */
+.about,
+.chocolatier,
+.about-video {
+    width: 80%;
+    margin: 0 auto;
+    padding-top: var(--space-xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-l);
+    text-align: center;
+}
+
+.about-video {
+    padding-bottom: var(--space-xl);
+}
+
+/* ===== Title with divider ===== */
+.about-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-m);
+}
+
+.title-divider {
+    position: relative;
+    width: 225px;
+    height: 1px;
+    background-color: var(--color-gold);
+}
+
+.title-divider::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    background-color: var(--color-gold);
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* ===== Text ===== */
+.about-story {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 1.2rem;
+}
+
+.about-signature,
+.chocolatier p {
+    font-size: 1.2rem;
+}
+
+.about-subtitle {
+    font-size: 2.4rem;
+    font-weight: 400;
+}
+
+/* ===== Video ===== */
+.about-video video {
+    width: 70%;
+    border-radius: 4px;
+    background-color: var(--color-black);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 800px) {
+    .about,
+    .chocolatier,
+    .about-video {
+        width: 90%;
+    }
+
+    .about-video video {
+        width: 100%;
+    }
+
+    .about-subtitle {
+        font-size: 1.9rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .about-story,
+    .about-signature,
+    .chocolatier p {
+        font-size: 1.05rem;
+    }
+}
