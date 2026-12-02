@@ -131,8 +131,14 @@ input.order-qty:focus {
     border-color: var(--color-gold);
 }
 
-.field input:invalid:not(:placeholder-shown) {
+.field input:user-invalid {
     border-color: #c0392b;
+    background-color: #fdf1f0;
+}
+
+.radio-group:has(input:user-invalid),
+.checkbox:has(input:user-invalid) {
+    color: #c0392b;
 }
 
 .radio-group {
