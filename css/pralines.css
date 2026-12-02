@@ -64,6 +64,14 @@
     line-height: 1.3;
 }
 
+/* ===== Buttons ===== */
+.pralines-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-m);
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 800px) {
     .praline {
